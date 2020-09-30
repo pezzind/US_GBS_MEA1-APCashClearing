@@ -1,0 +1,289 @@
+﻿<Activity mc:Ignorable="sap sap2010 sads" x:Class="RetrieveConfigMap"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities"
+ xmlns:p="http://schemas.microsoft.com/workflow/2012/07/xaml/activities"
+ xmlns:sads="http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib"
+ xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_configMap" Type="OutArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_testFlagAssetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_configAssetName" Type="InArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>RetrieveConfigMap_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Plugin.Workflow</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR</AssemblyReference>
+      <AssemblyReference>UiPath.Python</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualStudio.Services.Common</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="RetrieveConfigMap" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Default="1" Name="testFlag" />
+      <Variable x:TypeArguments="x:String" Default="mea1.sapl.config.test" Name="configAssetName" />
+      <Variable x:TypeArguments="x:String" Name="jsonConfig" />
+      <Variable x:TypeArguments="x:Int32" Name="jsonParts" />
+      <Variable x:TypeArguments="x:Int32" Name="counter" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="partialDict" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="Retrieving configuration map" />
+    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_testFlagAssetName]" DisplayName="Get test flag" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
+      <ui:GetRobotAsset.Value>
+        <OutArgument x:TypeArguments="x:Int32">[testFlag]</OutArgument>
+      </ui:GetRobotAsset.Value>
+    </ui:GetRobotAsset>
+    <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Test flag is &quot;+testFlag.ToString]" />
+    <If Condition="[testFlag = 0]" DisplayName="check test flag value" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Assign sap2010:WorkflowViewState.IdRef="Assign_1">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[configAssetName]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[in_configAssetName]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </If.Then>
+      <If.Else>
+        <Assign sap2010:WorkflowViewState.IdRef="Assign_2">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[configAssetName]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[in_configAssetName+".test"]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </If.Else>
+    </If>
+    <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Retrieving config asset &quot;+configAssetName]" />
+    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_configAssetName+&quot;.parts&quot;]" DisplayName="Get number of JSON strings" sap2010:WorkflowViewState.IdRef="GetRobotAsset_3">
+      <ui:GetRobotAsset.Value>
+        <OutArgument x:TypeArguments="x:Int32">[jsonParts]</OutArgument>
+      </ui:GetRobotAsset.Value>
+    </ui:GetRobotAsset>
+    <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Retrieving &quot;+jsonParts.ToString+&quot; JSON blocks&quot;]" />
+    <Assign DisplayName="Initialize config map" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[out_configMap]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[new Dictionary(Of String, String)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[jsonParts = 1]" sap2010:WorkflowViewState.IdRef="If_4">
+      <If.Then>
+        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="partialDict" />
+          </Sequence.Variables>
+          <ui:Comment sap2010:WorkflowViewState.IdRef="Comment_2" Text="// If JSON is just 1, read configAssetName value and translate into a dictionary" />
+          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[configAssetName]" DisplayName="Get JSON config" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
+            <ui:GetRobotAsset.Value>
+              <OutArgument x:TypeArguments="x:String">[jsonConfig]</OutArgument>
+            </ui:GetRobotAsset.Value>
+          </ui:GetRobotAsset>
+          <If Condition="[String.IsNullOrEmpty(jsonConfig)]" DisplayName="check that asset is valid" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Throw Exception="[new Exception(&quot;Config asset [&quot;+configAssetName+&quot;] is invalid or empty&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
+            </If.Then>
+          </If>
+          <ui:DeserializeJson x:TypeArguments="scg:Dictionary(x:String, x:String)" DisplayName="Deserialize json to map" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_1" JsonObject="[out_configMap]" JsonString="[jsonConfig]" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <ui:Comment sap2010:WorkflowViewState.IdRef="Comment_3" Text="// If JSONs are &gt; 1, loop over each one and add them to a general final instance of dictionary&#xA;// JSON blocks are retrieved by adding an index value (0,1...) to configAssetName" />
+          <Assign sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[counter]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">0</InArgument>
+            </Assign.Value>
+          </Assign>
+          <While sap2010:WorkflowViewState.IdRef="While_1" Condition="[counter &lt; jsonParts]">
+            <Sequence sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="ui:GenericValue" Name="partialJsonConfig" />
+              </Sequence.Variables>
+              <Assign DisplayName="Init partial dictionary" sap2010:WorkflowViewState.IdRef="Assign_6">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[partialDict]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[new Dictionary(Of String, String)]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Reading JSON block from asset &quot;+configAssetName+&quot;.&quot;+counter.ToString]" />
+              <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[configAssetName+&quot;.&quot;+counter.ToString]" DisplayName="Get JSON i-th block" sap2010:WorkflowViewState.IdRef="GetRobotAsset_4">
+                <ui:GetRobotAsset.Value>
+                  <OutArgument x:TypeArguments="ui:GenericValue">[partialJsonConfig]</OutArgument>
+                </ui:GetRobotAsset.Value>
+              </ui:GetRobotAsset>
+              <If Condition="[String.IsNullOrEmpty(partialJsonConfig)]" DisplayName="check that block is valid" sap2010:WorkflowViewState.IdRef="If_5">
+                <If.Then>
+                  <Throw Exception="[new Exception(&quot;Config asset [&quot;+configAssetName+&quot;.&quot;+counter.ToString+&quot;] is invalid or empty&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                </If.Then>
+              </If>
+              <ui:DeserializeJson x:TypeArguments="scg:Dictionary(x:String, x:String)" DisplayName="Deserialize json to block map" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_2" JsonObject="[partialDict]" JsonString="[partialJsonConfig]" />
+              <Assign DisplayName="Add block dict to general dict" sap2010:WorkflowViewState.IdRef="Assign_7">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[out_configMap]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[out_configMap.Union(partialDict).ToDictionary(Function (k) k.Key, Function (v) v.Value)]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Increment loop counter" sap2010:WorkflowViewState.IdRef="Assign_5">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[counter]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[counter+1]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </While>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:Comment sap2010:WorkflowViewState.IdRef="Comment_1" Text="// according to the test flag, we add a new item in the config dictionary&#xA;// assetSuffix is appended to the asset name when retrieving general assets from the Orchestrator&#xA;// if the test flag is true, the suffix is .test&#xA;// otherwise it is empty&#xA;// it is mostly used for credential assets" />
+    <If Condition="[testFlag = 0]" DisplayName="add item to config map" sap2010:WorkflowViewState.IdRef="If_3">
+      <If.Then>
+        <p:AddToDictionary x:TypeArguments="x:String, x:String" Dictionary="[out_configMap]" DisplayName="Add empty suffix to dictionary" sap2010:WorkflowViewState.IdRef="AddToDictionary`2_1" Key="assetSuffix">
+          <p:AddToDictionary.Value>
+            <InArgument x:TypeArguments="x:String">
+              <Literal x:TypeArguments="x:String" Value="" />
+            </InArgument>
+          </p:AddToDictionary.Value>
+        </p:AddToDictionary>
+      </If.Then>
+      <If.Else>
+        <p:AddToDictionary x:TypeArguments="x:String, x:String" Dictionary="[out_configMap]" DisplayName="Add test suffix to dictionary" sap2010:WorkflowViewState.IdRef="AddToDictionary`2_2" Key="assetSuffix" Value=".test" />
+      </If.Else>
+    </If>
+    <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Found &quot;+out_configMap.Count.ToString+&quot; entries in config map&quot;]" />
+    <sads:DebugSymbol.Symbol>dy9DOlxSUEFcdWlwYXRoXzA0XEFSQWdpbmdcUmV0cmlldmVDb25maWdNYXAueGFtbFRMA98BDgIBAU4zTjYCAQNPNE9LAgECVQVVkwECAXdWBVoYAgFyWwVbpAECAW9cBXEKAgFicgVyrQECAV9zBXcYAgFaeAV4vAECAVd5BYABDgIBU4EBBc0BCgIBFc4BBc4B9wICARTPAQXcAQoCAQfdAQXdAcsBAgEEVXJVkAECAXhYMFg6AgF1VjZWTgIBc1tyW6EBAgFwXBNcIwIBY14JZRICAWpoCW8SAgFlcnJyqgECAWB1MHU7AgFdczZzXwIBW3hyeLkBAgFYfkp+bQIBVntLe1oCAVSBAROBASQCARaDAQmTARQCAUKWAQnLARQCARjPARPPASMCAQjRAQnXAR0CAQ/aAQnaAeIBAgEK3QFy3QHIAQIBBWM0Y0gCAW1gNWBGAgFrbTRtUAIBaGo1akYCAWaHAQuHAZ0BAgFSiAELjAEeAgFNjQELkQEQAgFIkgELkgHpAQIBQ5cBC5cBhAICAUGYAQufARQCAT2gAQvKARMCARnUAQ/UAT4CARPRAUzRAV0CARHRAcUB0QHSAQIBENoB2AHaAd8BAgEO2gFM2gFdAgEM2gHEAdoB0QECAQuKATeKAUMCAVCIATyIAU8CAU6NARmNAT0CAUmPAQ+PAawBAgFLkgHYAZIB5gECAUaSAbsBkgHMAQIBRJ0BNZ0BNgIBQJoBNpoBPwIBPqEBDckBGAIBHaABRqABYAIBGo8BII8BfwIBTKUBD6wBGAIBOa0BD60B3AECATWuAQ+yASICAS+zAQ+3ARQCASu4AQ+4AfgBAgEnuQEPwAEYAgEjwQEPyAEYAgEeqgFUqgF3AgE8pwFVpwFiAgE6rQF8rQHZAQIBNrABQrABVQIBM64BQK4BcgIBMLMBHbMBSAIBLLUBE7UBzwECAS24AeABuAH1AQIBKrgBxQG4AdQBAgEovgFUvgGtAQIBJrsBVbsBZAIBJMYBOcYBRAIBIcMBOsMBQwIBH7UBJLUBogECAS4=</sads:DebugSymbol.Symbol>
+  </Sequence>
+  <sap2010:WorkflowViewState.ViewStateManager>
+    <sap2010:ViewStateManager>
+      <sap2010:ViewStateData Id="LogMessage_1" sap:VirtualizedContainerService.HintSize="1045,91" />
+      <sap2010:ViewStateData Id="GetRobotAsset_1" sap:VirtualizedContainerService.HintSize="1045,22" />
+      <sap2010:ViewStateData Id="LogMessage_2" sap:VirtualizedContainerService.HintSize="1045,91" />
+      <sap2010:ViewStateData Id="Assign_1" sap:VirtualizedContainerService.HintSize="242,60" />
+      <sap2010:ViewStateData Id="Assign_2" sap:VirtualizedContainerService.HintSize="242,60" />
+      <sap2010:ViewStateData Id="If_1" sap:VirtualizedContainerService.HintSize="1045,208" />
+      <sap2010:ViewStateData Id="LogMessage_3" sap:VirtualizedContainerService.HintSize="1045,91" />
+      <sap2010:ViewStateData Id="GetRobotAsset_3" sap:VirtualizedContainerService.HintSize="1045,22" />
+      <sap2010:ViewStateData Id="LogMessage_5" sap:VirtualizedContainerService.HintSize="1045,91" />
+      <sap2010:ViewStateData Id="Assign_3" sap:VirtualizedContainerService.HintSize="1045,60" />
+      <sap2010:ViewStateData Id="Comment_2" sap:VirtualizedContainerService.HintSize="464,74" />
+      <sap2010:ViewStateData Id="GetRobotAsset_2" sap:VirtualizedContainerService.HintSize="464,22" />
+      <sap2010:ViewStateData Id="Throw_1" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="If_2" sap:VirtualizedContainerService.HintSize="464,208" />
+      <sap2010:ViewStateData Id="DeserializeJson`1_1" sap:VirtualizedContainerService.HintSize="464,60" />
+      <sap2010:ViewStateData Id="Sequence_2" sap:VirtualizedContainerService.HintSize="486,608">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="Comment_3" sap:VirtualizedContainerService.HintSize="512,131" />
+      <sap2010:ViewStateData Id="Assign_4" sap:VirtualizedContainerService.HintSize="512,60" />
+      <sap2010:ViewStateData Id="Assign_6" sap:VirtualizedContainerService.HintSize="464,60" />
+      <sap2010:ViewStateData Id="LogMessage_6" sap:VirtualizedContainerService.HintSize="464,91" />
+      <sap2010:ViewStateData Id="GetRobotAsset_4" sap:VirtualizedContainerService.HintSize="464,22" />
+      <sap2010:ViewStateData Id="Throw_2" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="If_5" sap:VirtualizedContainerService.HintSize="464,208" />
+      <sap2010:ViewStateData Id="DeserializeJson`1_2" sap:VirtualizedContainerService.HintSize="464,60" />
+      <sap2010:ViewStateData Id="Assign_7" sap:VirtualizedContainerService.HintSize="464,60" />
+      <sap2010:ViewStateData Id="Assign_5" sap:VirtualizedContainerService.HintSize="464,60" />
+      <sap2010:ViewStateData Id="Sequence_4" sap:VirtualizedContainerService.HintSize="486,925">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="While_1" sap:VirtualizedContainerService.HintSize="512,1083" />
+      <sap2010:ViewStateData Id="Sequence_3" sap:VirtualizedContainerService.HintSize="534,1478">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="If_4" sap:VirtualizedContainerService.HintSize="1045,1626" />
+      <sap2010:ViewStateData Id="Comment_1" sap:VirtualizedContainerService.HintSize="1045,169" />
+      <sap2010:ViewStateData Id="AddToDictionary`2_1" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="AddToDictionary`2_2" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="If_3" sap:VirtualizedContainerService.HintSize="1045,208" />
+      <sap2010:ViewStateData Id="LogMessage_4" sap:VirtualizedContainerService.HintSize="1045,91" />
+      <sap2010:ViewStateData Id="Sequence_1" sap:VirtualizedContainerService.HintSize="1067,3334">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="RetrieveConfigMap_1" sap:VirtualizedContainerService.HintSize="1107,3414" />
+    </sap2010:ViewStateManager>
+  </sap2010:WorkflowViewState.ViewStateManager>
+</Activity>

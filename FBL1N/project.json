@@ -1,0 +1,14 @@
+{
+  "name": "Cash Clearing",
+  "description": "Project",
+  "main": "Nome_File.xaml",
+  "dependencies": {},
+  "excludedData": [
+    "Private:*",
+    "*password*"
+  ],
+  "toolVersion": "18.2",
+  "projectVersion": "1.0.6766.18207",
+  "packOptions": {},
+  "runtimeOptions": {}
+}
