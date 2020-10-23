@@ -1,15 +1,4 @@
-﻿<Activity mc:Ignorable="sap sap2010 sads" x:Class="FBL1N_Save_SpreadSheet"
- xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
- xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
- xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities"
- xmlns:s="clr-namespace:System;assembly=mscorlib"
- xmlns:sads="http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger"
- xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
- xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
- xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib"
- xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
- xmlns:ui="http://schemas.uipath.com/workflow/activities"
- xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="FBL1N_Save_SpreadSheet" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="Folder_Path" Type="InArgument(x:String)" />
     <x:Property Name="File_Name" Type="InArgument(x:String)" />
@@ -19,6 +8,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1697,6517</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>FBL1N_Save_SpreadSheet_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -73,62 +63,98 @@
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
       <AssemblyReference>System.ValueTuple</AssemblyReference>
       <AssemblyReference>UiPath.Studio.Plugin.Workflow</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName=" Save FBL1N results" sap2010:WorkflowViewState.IdRef="Sequence_2">
+  <Sequence DisplayName=" Save FBL1N results" sap:VirtualizedContainerService.HintSize="1657,6437" sap2010:WorkflowViewState.IdRef="Sequence_2">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="Exist" />
       <Variable x:TypeArguments="ui:GenericValue" Default="[False]" Name="saveText" />
       <Variable x:TypeArguments="x:Boolean" Name="Exist1" />
       <Variable x:TypeArguments="ui:GenericValue" Name="checkWhile" />
     </Sequence.Variables>
-    <DoWhile DisplayName="Do while" sap2010:WorkflowViewState.IdRef="DoWhile_1" Condition="[Exist = false]">
-      <Sequence sap2010:WorkflowViewState.IdRef="Sequence_3">
-        <ui:UiElementExists DisplayName="Element Exists 'GuiLabel  02.01.2018'" Exists="[Exist]" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <DoWhile DisplayName="Do while" sap:VirtualizedContainerService.HintSize="1635,6313" sap2010:WorkflowViewState.IdRef="DoWhile_1" Condition="[Exist = false]">
+      <Sequence sap:VirtualizedContainerService.HintSize="1609,6151" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <ui:UiElementExists DisplayName="Element Exists 'GuiLabel  02.01.2018'" Exists="[Exist]" sap:VirtualizedContainerService.HintSize="1587,106" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
           <ui:UiElementExists.Target>
             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="f7cb3ddbbe6bf310faab9750823c9368" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Vendor Line Item Display' /&gt;&lt;wnd cls='Afx:*' idx='5' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
           </ui:UiElementExists.Target>
         </ui:UiElementExists>
-        <If Condition="[Exist = true]" sap2010:WorkflowViewState.IdRef="If_1">
+        <If Condition="[Exist = true]" sap:VirtualizedContainerService.HintSize="1587,5881" sap2010:WorkflowViewState.IdRef="If_1">
           <If.Then>
-            <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'saplogon.exe Vendor'" sap2010:WorkflowViewState.IdRef="WindowScope_2" InformativeScreenshot="56ce0d66ddeec4153c7ff70c912d03ee" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Vendor Line Item Display' /&gt;">
+            <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'saplogon.exe Vendor'" sap:VirtualizedContainerService.HintSize="1362,5733" sap2010:WorkflowViewState.IdRef="WindowScope_2" InformativeScreenshot="56ce0d66ddeec4153c7ff70c912d03ee" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Vendor Line Item Display' /&gt;">
               <ui:WindowScope.Body>
                 <ActivityAction x:TypeArguments="x:Object">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_4">
-                    <ui:SendHotkey DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DelayBefore="500" DisplayName="Send hotkey" EmptyField="False" sap2010:WorkflowViewState.IdRef="SendHotkey_2" Key="f4" KeyModifiers="Shift" SendWindowMessages="False" SpecialKey="True">
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1348,5587" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:SendHotkey DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DelayBefore="500" DisplayName="Send hotkey" EmptyField="False" sap:VirtualizedContainerService.HintSize="1326,154" sap2010:WorkflowViewState.IdRef="SendHotkey_2" Key="f4" KeyModifiers="Shift" SendWindowMessages="False" SpecialKey="True">
                       <ui:SendHotkey.Target>
                         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="1b968023bb609d96725b5964f2b55170" Selector="&lt;wnd cls='Afx:*' idx='5' /&gt;" WaitForReady="COMPLETE" />
                       </ui:SendHotkey.Target>
                     </ui:SendHotkey>
-                    <DoWhile DisplayName="Do while" sap2010:WorkflowViewState.IdRef="DoWhile_2" Condition="[Exist1 = false]">
-                      <Sequence sap2010:WorkflowViewState.IdRef="Sequence_5">
-                        <ui:UiElementExists DisplayName="Element Exists 'GuiModalWindow  wnd[1]'" Exists="[Exist1]" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+                    <DoWhile DisplayName="Do while" sap:VirtualizedContainerService.HintSize="1326,5269" sap2010:WorkflowViewState.IdRef="DoWhile_2" Condition="[Exist1 = false]">
+                      <Sequence sap:VirtualizedContainerService.HintSize="1300,5108" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:UiElementExists DisplayName="Element Exists 'GuiModalWindow  wnd[1]'" Exists="[Exist1]" sap:VirtualizedContainerService.HintSize="1278,106" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
                           <ui:UiElementExists.Target>
                             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="9e42ec69b97b0cd6467504e161c74eef" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Select Spreadsheet' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
                           </ui:UiElementExists.Target>
                         </ui:UiElementExists>
-                        <If Condition="[Exist1 = true]" sap2010:WorkflowViewState.IdRef="If_2">
+                        <If Condition="[Exist1 = true]" sap:VirtualizedContainerService.HintSize="1278,4838" sap2010:WorkflowViewState.IdRef="If_2">
                           <If.Then>
-                            <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'saplogon.exe Select'" sap2010:WorkflowViewState.IdRef="WindowScope_3" InformativeScreenshot="011af4ad6c548423c83631b9ec4de3ee" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Select Spreadsheet' /&gt;">
+                            <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'saplogon.exe Select'" sap:VirtualizedContainerService.HintSize="917,4691" sap2010:WorkflowViewState.IdRef="WindowScope_3" InformativeScreenshot="011af4ad6c548423c83631b9ec4de3ee" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Select Spreadsheet' /&gt;">
                               <ui:WindowScope.Body>
                                 <ActivityAction x:TypeArguments="x:Object">
                                   <ActivityAction.Argument>
                                     <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
                                   </ActivityAction.Argument>
-                                  <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_6">
-                                    <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'saplogon.exe Select'" sap2010:WorkflowViewState.IdRef="WindowScope_8" InformativeScreenshot="86a2788c53334af0b37571d424bfa4b8" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Select Spreadsheet' /&gt;">
+                                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="903,4545" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'saplogon.exe Select'" sap:VirtualizedContainerService.HintSize="881,2043" sap2010:WorkflowViewState.IdRef="WindowScope_8" InformativeScreenshot="86a2788c53334af0b37571d424bfa4b8" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Select Spreadsheet' /&gt;">
                                       <ui:WindowScope.Body>
                                         <ActivityAction x:TypeArguments="x:Object">
                                           <ActivityAction.Argument>
                                             <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
                                           </ActivityAction.Argument>
-                                          <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_22">
-                                            <DoWhile DisplayName="Do While" sap2010:WorkflowViewState.IdRef="DoWhile_6" Condition="[checkWhile = False]">
-                                              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_21">
-                                                <ui:GetVisibleText WordsInfo="{x:Null}" DisplayName="Get Visible Text 'Afx:02A90000:b'" FormattedText="False" sap2010:WorkflowViewState.IdRef="GetVisibleText_2">
+                                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="867,1897" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                            <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="845,1773" sap2010:WorkflowViewState.IdRef="DoWhile_6" Condition="[checkWhile = False]">
+                                              <Sequence sap:VirtualizedContainerService.HintSize="819,1612" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <ui:GetVisibleText WordsInfo="{x:Null}" DisplayName="Get Visible Text 'Afx:02A90000:b'" FormattedText="False" sap:VirtualizedContainerService.HintSize="797,106" sap2010:WorkflowViewState.IdRef="GetVisibleText_2">
                                                   <ui:GetVisibleText.Target>
                                                     <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="547f1388bbe095af8056c366e8d67ffb" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Select Spreadsheet' /&gt;&lt;wnd ctrlid='101' /&gt;" WaitForReady="INTERACTIVE" />
                                                   </ui:GetVisibleText.Target>
@@ -136,12 +162,23 @@
                                                     <OutArgument x:TypeArguments="ui:GenericValue">[saveText]</OutArgument>
                                                   </ui:GetVisibleText.Text>
                                                 </ui:GetVisibleText>
-                                                <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;I found this while reading  &quot; + saveText]" />
-                                                <If Condition="[saveText.Contains(&quot;Excel (in Office 2007 XLSX Format)&quot;) = True]" sap2010:WorkflowViewState.IdRef="If_7">
+                                                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="797,91" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;I found this while reading  &quot; + saveText]" />
+                                                <If Condition="[saveText.Contains(&quot;Excel - Office Open XML Format (XLSX)&quot;) = True]" sap:VirtualizedContainerService.HintSize="797,1211" sap2010:WorkflowViewState.IdRef="If_7">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
                                                   <If.Then>
-                                                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_18">
-                                                      <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Format found match: &quot;+&quot;Excel (in Office 2007 XLSX Format)&quot;]" />
-                                                      <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Button'" sap2010:WorkflowViewState.IdRef="Click_6" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                                    <Sequence sap:VirtualizedContainerService.HintSize="336,461" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Format found match: &quot;+&quot;Excel - Office Open XML Format (XLSX)&quot;]" />
+                                                      <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Button'" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="Click_6" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                                         <ui:Click.CursorPosition>
                                                           <ui:CursorPosition Position="Center">
                                                             <ui:CursorPosition.OffsetX>
@@ -155,8 +192,14 @@
                                                         <ui:Click.Target>
                                                           <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="b015612572acba25e8ce8e941aa13c6f" Selector="&lt;wnd ctrlid='400' title='AppToolbar' /&gt;&lt;wnd ctrlid='111' /&gt;" WaitForReady="INTERACTIVE" />
                                                         </ui:Click.Target>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
                                                       </ui:Click>
-                                                      <Assign sap2010:WorkflowViewState.IdRef="Assign_3">
+                                                      <Assign sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_3">
                                                         <Assign.To>
                                                           <OutArgument x:TypeArguments="ui:GenericValue">[checkWhile]</OutArgument>
                                                         </Assign.To>
@@ -167,21 +210,37 @@
                                                     </Sequence>
                                                   </If.Then>
                                                   <If.Else>
-                                                    <Sequence sap2010:WorkflowViewState.IdRef="Sequence_20">
-                                                      <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="Changing format" />
-                                                      <ui:TypeInto DelayBefore="{x:Null}" Activate="True" ClickBeforeTyping="False" DelayBetweenKeys="250" DelayMS="250" DisplayName="Type Into 'Afx:53780000:b'" EmptyField="False" sap2010:WorkflowViewState.IdRef="TypeInto_4" SendWindowMessages="False" SimulateType="False" Text="%[k(tab)][k(right)]">
+                                                    <Sequence sap:VirtualizedContainerService.HintSize="436,1064" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="414,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="Changing format" />
+                                                      <ui:TypeInto DelayBefore="{x:Null}" Activate="True" ClickBeforeTyping="False" DelayBetweenKeys="250" DelayMS="250" DisplayName="Type Into 'Afx:53780000:b'" EmptyField="False" sap:VirtualizedContainerService.HintSize="414,134" sap2010:WorkflowViewState.IdRef="TypeInto_4" SendWindowMessages="False" SimulateType="False" Text="%[k(tab)][k(right)]">
                                                         <ui:TypeInto.Target>
                                                           <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="5f2c9aa262c5a44518adfe67f76e6920" Selector="&lt;wnd ctrlid='101' /&gt;" WaitForReady="INTERACTIVE" />
                                                         </ui:TypeInto.Target>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
                                                       </ui:TypeInto>
-                                                      <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'ListBox'" sap2010:WorkflowViewState.IdRef="WindowScope_7" InformativeScreenshot="79ba75f62177fed4811bd68e475aa04c" Selector="&lt;wnd app='saplogon.exe' cls='Afx:*' title='listbox shell' /&gt;&lt;wnd cls='ListBox' /&gt;">
+                                                      <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'ListBox'" sap:VirtualizedContainerService.HintSize="414,404" sap2010:WorkflowViewState.IdRef="WindowScope_7" InformativeScreenshot="79ba75f62177fed4811bd68e475aa04c" Selector="&lt;wnd app='saplogon.exe' cls='Afx:*' title='listbox shell' /&gt;&lt;wnd cls='ListBox' /&gt;">
                                                         <ui:WindowScope.Body>
                                                           <ActivityAction x:TypeArguments="x:Object">
                                                             <ActivityAction.Argument>
                                                               <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
                                                             </ActivityAction.Argument>
-                                                            <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_19">
-                                                              <ui:ClickText ContinueOnError="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="250" DisplayName="Click Text 'ListBox'" FormattedText="False" sap2010:WorkflowViewState.IdRef="ClickText_5" KeyModifiers="None" MouseButton="BTN_LEFT" Occurrence="1" SendWindowMessages="False" Text="Excel (in Office 2007 XLSX Format)">
+                                                            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="336,258" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                                                              <sap:WorkflowViewStateService.ViewState>
+                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                </scg:Dictionary>
+                                                              </sap:WorkflowViewStateService.ViewState>
+                                                              <ui:ClickText ContinueOnError="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="250" DisplayName="Click Text 'ListBox'" FormattedText="False" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="ClickText_5" KeyModifiers="None" MouseButton="BTN_LEFT" Occurrence="1" SendWindowMessages="False" Text="Excel - Office Open XML Format (XLSX)">
                                                                 <ui:ClickText.CursorPosition>
                                                                   <ui:CursorPosition OffsetX="{x:Null}" OffsetY="{x:Null}" Position="Center" />
                                                                 </ui:ClickText.CursorPosition>
@@ -192,8 +251,14 @@
                                                             </Sequence>
                                                           </ActivityAction>
                                                         </ui:WindowScope.Body>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
                                                       </ui:WindowScope>
-                                                      <Assign sap2010:WorkflowViewState.IdRef="Assign_4">
+                                                      <Assign sap:VirtualizedContainerService.HintSize="414,60" sap2010:WorkflowViewState.IdRef="Assign_4">
                                                         <Assign.To>
                                                           <OutArgument x:TypeArguments="ui:GenericValue">[checkWhile]</OutArgument>
                                                         </Assign.To>
@@ -201,7 +266,7 @@
                                                           <InArgument x:TypeArguments="ui:GenericValue">[False]</InArgument>
                                                         </Assign.Value>
                                                       </Assign>
-                                                      <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;checkWhile is &quot; + checkWhile]" />
+                                                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="414,91" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;checkWhile is &quot; + checkWhile]" />
                                                     </Sequence>
                                                   </If.Else>
                                                 </If>
@@ -210,30 +275,46 @@
                                           </Sequence>
                                         </ActivityAction>
                                       </ui:WindowScope.Body>
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
                                     </ui:WindowScope>
-                                    <DoWhile DisplayName="Do while" sap2010:WorkflowViewState.IdRef="DoWhile_3">
+                                    <DoWhile DisplayName="Do while" sap:VirtualizedContainerService.HintSize="881,2338" sap2010:WorkflowViewState.IdRef="DoWhile_3">
                                       <DoWhile.Variables>
                                         <Variable x:TypeArguments="x:Boolean" Name="Exist2" />
                                       </DoWhile.Variables>
                                       <DoWhile.Condition>[Exist2 = false]</DoWhile.Condition>
-                                      <Sequence sap2010:WorkflowViewState.IdRef="Sequence_7">
-                                        <ui:UiElementExists DisplayName="Element Exists 'saplogon.exe Salva'" Exists="[Exist2]" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
+                                      <Sequence sap:VirtualizedContainerService.HintSize="719,2177" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <ui:UiElementExists DisplayName="Element Exists 'saplogon.exe Salva'" Exists="[Exist2]" sap:VirtualizedContainerService.HintSize="697,106" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
                                           <ui:UiElementExists.Target>
                                             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="80660f8962db6fcd06a4943ad735a1e2" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Save As' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
                                           </ui:UiElementExists.Target>
                                         </ui:UiElementExists>
-                                        <If Condition="[Exist2 = true]" sap2010:WorkflowViewState.IdRef="If_3">
+                                        <If Condition="[Exist2 = true]" sap:VirtualizedContainerService.HintSize="697,1907" sap2010:WorkflowViewState.IdRef="If_3">
                                           <If.Then>
-                                            <Sequence sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                            <Sequence sap:VirtualizedContainerService.HintSize="472,1760" sap2010:WorkflowViewState.IdRef="Sequence_8">
                                               <Sequence.Variables>
                                                 <Variable x:TypeArguments="x:Boolean" Name="overwritePopup" />
                                               </Sequence.Variables>
-                                              <ui:TypeInto DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DelayBefore="1000" DisplayName="Type into 'Edit'" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_1" SendWindowMessages="False" SimulateType="False" Text="[Folder_Path+Company_Code(1)+&quot;_Clearing Extract FMS1&quot;+&quot;\&quot;+Company_Code(1)+&quot; &quot;+File_Name+&quot;.xlsx&quot;]">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <ui:TypeInto DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DelayBefore="1000" DisplayName="Type into 'Edit'" EmptyField="True" sap:VirtualizedContainerService.HintSize="450,134" sap2010:WorkflowViewState.IdRef="TypeInto_1" SendWindowMessages="False" SimulateType="False" Text="[Folder_Path+Company_Code(1)+&quot;_Clearing Extract FMS1&quot;+&quot;\&quot;+Company_Code(1)+&quot; &quot;+File_Name+&quot;.xlsx&quot;]">
                                                 <ui:TypeInto.Target>
                                                   <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f4d79a403286ae1706a77d6e493e5dc8" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Save As' /&gt;&lt;wnd ctrlid='1148' /&gt;" WaitForReady="INTERACTIVE" />
                                                 </ui:TypeInto.Target>
                                               </ui:TypeInto>
-                                              <ui:Click DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="1000" DisplayName="Click 'ComboBox'" sap2010:WorkflowViewState.IdRef="Click_2" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                              <ui:Click DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="1000" DisplayName="Click 'ComboBox'" sap:VirtualizedContainerService.HintSize="450,106" sap2010:WorkflowViewState.IdRef="Click_2" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                                 <ui:Click.CursorPosition>
                                                   <ui:CursorPosition Position="Center">
                                                     <ui:CursorPosition.OffsetX>
@@ -248,7 +329,7 @@
                                                   <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="330be141732b162ae96382b4b588512c" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Save As' /&gt;&lt;wnd ctrlid='1136' /&gt;" WaitForReady="INTERACTIVE" />
                                                 </ui:Click.Target>
                                               </ui:Click>
-                                              <ui:ClickText ContinueOnError="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="1000" DisplayName="Click text 'saplogon.exe'" FormattedText="False" sap2010:WorkflowViewState.IdRef="ClickText_2" KeyModifiers="None" MouseButton="BTN_LEFT" Occurrence="1" SendWindowMessages="False" Text="Excel (*.XLSX)">
+                                              <ui:ClickText ContinueOnError="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="1000" DisplayName="Click text 'saplogon.exe'" FormattedText="False" sap:VirtualizedContainerService.HintSize="450,134" sap2010:WorkflowViewState.IdRef="ClickText_2" KeyModifiers="None" MouseButton="BTN_LEFT" Occurrence="1" SendWindowMessages="False" Text="Excel (*.XLSX)">
                                                 <ui:ClickText.CursorPosition>
                                                   <ui:CursorPosition Position="Center">
                                                     <ui:CursorPosition.OffsetX>
@@ -263,7 +344,7 @@
                                                   <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="e1d1f0a96e79f20c6400747fb958cfe9" Selector="&lt;wnd app='saplogon.exe' cls='ComboLBox' idx='1' /&gt;" WaitForReady="INTERACTIVE" />
                                                 </ui:ClickText.Target>
                                               </ui:ClickText>
-                                              <ui:Click DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="1000" DisplayName="Click 'Button'" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                              <ui:Click DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="1000" DisplayName="Click 'Button'" sap:VirtualizedContainerService.HintSize="450,106" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                                 <ui:Click.CursorPosition>
                                                   <ui:CursorPosition Position="Center">
                                                     <ui:CursorPosition.OffsetX>
@@ -278,14 +359,19 @@
                                                   <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="d3dd831c8c28073fdf201d4ea891ef43" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Save As' /&gt;&lt;wnd ctrlid='1' idx='2' /&gt;" WaitForReady="INTERACTIVE" />
                                                 </ui:Click.Target>
                                               </ui:Click>
-                                              <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" Window="{x:Null}" ContinueOnError="True" DisplayName="Attach Window 'saplogon.exe Confirm'" sap2010:WorkflowViewState.IdRef="WindowScope_13" InformativeScreenshot="218f6ad11f5608bb32514da44134d224" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Confirm Save As' /&gt;" TimeoutMS="2000">
+                                              <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" Window="{x:Null}" ContinueOnError="True" DisplayName="Attach Window 'saplogon.exe Confirm'" sap:VirtualizedContainerService.HintSize="450,376" sap2010:WorkflowViewState.IdRef="WindowScope_13" InformativeScreenshot="218f6ad11f5608bb32514da44134d224" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Confirm Save As' /&gt;" TimeoutMS="2000">
                                                 <ui:WindowScope.Body>
                                                   <ActivityAction x:TypeArguments="x:Object">
                                                     <ActivityAction.Argument>
                                                       <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
                                                     </ActivityAction.Argument>
-                                                    <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_27">
-                                                      <ui:Click DelayMS="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DelayBefore="1000" DisplayName="Click 'Button'" sap2010:WorkflowViewState.IdRef="Click_10" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                                    <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="336,230" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <ui:Click DelayMS="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DelayBefore="1000" DisplayName="Click 'Button'" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="Click_10" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                                         <ui:Click.CursorPosition>
                                                           <ui:CursorPosition Position="Center">
                                                             <ui:CursorPosition.OffsetX>
@@ -304,34 +390,44 @@
                                                   </ActivityAction>
                                                 </ui:WindowScope.Body>
                                               </ui:WindowScope>
-                                              <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Manage SAP Security" UnSafe="False" WorkflowFileName="ManageSAPSecurityDialogs.xaml">
+                                              <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Manage SAP Security" sap:VirtualizedContainerService.HintSize="450,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="ManageSAPSecurityDialogs.xaml">
                                                 <ui:InvokeWorkflowFile.Arguments>
                                                   <scg:Dictionary x:TypeArguments="x:String, Argument" />
                                                 </ui:InvokeWorkflowFile.Arguments>
-                                                <sap2010:WorkflowViewState.IdRef>InvokeWorkflowFile_1</sap2010:WorkflowViewState.IdRef>
                                               </ui:InvokeWorkflowFile>
-                                              <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'saplogon.exe Vendor'" sap2010:WorkflowViewState.IdRef="WindowScope_11" InformativeScreenshot="b9efa0e3d163d23aa66d6125ea64bb92" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Vendor Line Item Display' /&gt;">
+                                              <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'saplogon.exe Vendor'" sap:VirtualizedContainerService.HintSize="450,453" sap2010:WorkflowViewState.IdRef="WindowScope_11" InformativeScreenshot="b9efa0e3d163d23aa66d6125ea64bb92" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Vendor Line Item Display' /&gt;">
                                                 <ui:WindowScope.Body>
                                                   <ActivityAction x:TypeArguments="x:Object">
                                                     <ActivityAction.Argument>
                                                       <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
                                                     </ActivityAction.Argument>
-                                                    <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_25">
-                                                      <TryCatch DisplayName="Try Catch" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                                                    <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="436,307" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="414,183" sap2010:WorkflowViewState.IdRef="TryCatch_1">
                                                         <TryCatch.Try>
-                                                          <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Back to FBL1N - a" EmptyField="False" sap2010:WorkflowViewState.IdRef="TypeInto_5" SendWindowMessages="False" SimulateType="False" Text="[&quot;/n&quot;+T_Code+ &quot;[k(enter)]&quot;]">
+                                                          <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Back to FBL1N - a" EmptyField="False" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_5" SendWindowMessages="False" SimulateType="False" Text="[&quot;/n&quot;+T_Code+ &quot;[k(enter)]&quot;]">
                                                             <ui:TypeInto.Target>
                                                               <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="7ba5731e235c364570958c9782adce71" Selector="&lt;sap id='tbar[0]/okcd' /&gt;" WaitForReady="INTERACTIVE" />
                                                             </ui:TypeInto.Target>
                                                           </ui:TypeInto>
                                                         </TryCatch.Try>
                                                         <TryCatch.Catches>
-                                                          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                                                          <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="400,21" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
                                                             <ActivityAction x:TypeArguments="s:Exception">
                                                               <ActivityAction.Argument>
                                                                 <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                                                               </ActivityAction.Argument>
-                                                              <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Back to FBL1N - b" EmptyField="False" sap2010:WorkflowViewState.IdRef="TypeInto_6" SendWindowMessages="False" SimulateType="False" Text="[&quot;/n&quot;+T_Code+ &quot;[k(enter)]&quot;]">
+                                                              <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Back to FBL1N - b" EmptyField="False" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_6" SendWindowMessages="False" SimulateType="False" Text="[&quot;/n&quot;+T_Code+ &quot;[k(enter)]&quot;]">
                                                                 <ui:TypeInto.Target>
                                                                   <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="ca214f906f39dd8dc6676827f1d62cfb" Selector="&lt;wnd cls='Afx:*' title='AppToolbar' /&gt;&lt;wnd cls='ComboBox' /&gt;" WaitForReady="INTERACTIVE" />
                                                                 </ui:TypeInto.Target>
@@ -347,7 +443,7 @@
                                             </Sequence>
                                           </If.Then>
                                           <If.Else>
-                                            <Delay Duration="00:00:15" sap2010:WorkflowViewState.IdRef="Delay_6" />
+                                            <Delay Duration="00:00:15" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Delay_6" />
                                           </If.Else>
                                         </If>
                                       </Sequence>
@@ -358,13 +454,18 @@
                             </ui:WindowScope>
                           </If.Then>
                           <If.Else>
-                            <Sequence sap2010:WorkflowViewState.IdRef="Sequence_13">
-                              <ui:SendHotkey DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DelayBefore="500" DisplayName="Send hotkey" EmptyField="False" sap2010:WorkflowViewState.IdRef="SendHotkey_4" Key="f4" KeyModifiers="Shift" SendWindowMessages="False" SpecialKey="True">
+                            <Sequence sap:VirtualizedContainerService.HintSize="336,340" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:SendHotkey DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DelayBefore="500" DisplayName="Send hotkey" EmptyField="False" sap:VirtualizedContainerService.HintSize="314,154" sap2010:WorkflowViewState.IdRef="SendHotkey_4" Key="f4" KeyModifiers="Shift" SendWindowMessages="False" SpecialKey="True">
                                 <ui:SendHotkey.Target>
                                   <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="1b968023bb609d96725b5964f2b55170" Selector="&lt;wnd cls='Afx:*' idx='5' /&gt;" WaitForReady="COMPLETE" />
                                 </ui:SendHotkey.Target>
                               </ui:SendHotkey>
-                              <Delay Duration="00:00:05" sap2010:WorkflowViewState.IdRef="Delay_7" />
+                              <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="314,22" sap2010:WorkflowViewState.IdRef="Delay_7" />
                             </Sequence>
                           </If.Else>
                         </If>
@@ -376,205 +477,10 @@
             </ui:WindowScope>
           </If.Then>
           <If.Else>
-            <Delay Duration="00:00:30" sap2010:WorkflowViewState.IdRef="Delay_1" />
+            <Delay Duration="00:00:30" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Delay_1" />
           </If.Else>
         </If>
       </Sequence>
     </DoWhile>
-    <sads:DebugSymbol.Symbol>d0FDOlxSUEFcdWlwYXRoXzAyXEFQQ2FzaENsZWFyaW5nXEZCTDFOXEZCTDFOX1NhdmVfU3ByZWFkU2hlZXQueGFtbIIBTgOBAw4CAQFRO1FEAgECVQX/Ag8CAQNVW1VsAwGTAVYH/gISAgEEVwlbHgMBjgFcCf0CDgIBBVmHAVmGAgMBkgFZkQJZlwIDAZEBV1hXYQMBjwFcF1wnAgEGXg34Ah4CAQr7Ag37AlQCAQhenAJe+gIDAY0BZBP1Ah4CAQv7Ah37AicCAQllFWklAwGJAWoV9AIfAgEMZ6gBZ8sBAwGMAWWJAWWOAQMBiwFl7wFl8wEDAYoBamtqfQMBhwFrF/MCIgIBDWwZcC4DAYIBcRnyAh4CAQ5ulwFu4QEDAYYBbuwBbvIBAwGFAWxqbHQDAYMBcSdxOAIBD3Md5gIuAgEY6QId8AIoAgERc6wCc/YCAwGBAXkj4wIuAgEZ6gIf7gIvAgEU7wIf7wJmAgESeiXVATYCAVTWASXiAi8CARrsArIB7ALVAQIBF+oCkwHqApgBAgEW6gL5AeoC/QECARXvAi/vAjkCARN6tAJ6/gIDAYABgAEr0gE2AgFV2gE62gFKAgFS2wEn4QIyAgEbgQEt0QE3AgFW3AEp4AE+AgFN4QEp4AIuAgEcgQGDAYEBmQECAX+CAS/QAToCAVfeAacB3gHmAQIBUd4B8QHeAfcBAgFQ3AF23AGAAQIBTuEBN+EBSAIBHeMBLdsCOAIBId4CLd4CdAIBH4MBMYoBRQIBe4sBMYsB2AECAXmMATHPATYCAVjnAS/rAT0CAUXsAS/6AToCAUL7AS+JAj4CAT2KAi+YAjoCATqZAi+yAkACATCzAi+4AkcCAS65Ai/aAkACASLeAj3eAkcCASCFAcQBhQGoAgIBfogBZIgBbgIBfIsBngGLAdUBAgF6jAE/jAGLAQIBWY4BNacBQAIBcKoBNc0BQAIBWukBwgHpAZwCAgFM5wG6AucBxAMCAUfnAaAB5wGmAQIBRvgBwgH4AZwCAgFE7AFx7AF3AgFD+wHdAvsB7QICAUD7AbkC+wG8AgIBP/sBkAH7AZYBAgE+hwLCAYcC/AECAUGWAsIBlgKhAgIBPIoCcYoCdwIBO5kCwgKZAokDAgE5mQKUA5kCmgMCATiZApUBmQKbAQIBN58CNa8CQAIBMbMCowGzAsIBAgEvuQK/ArkCnQMCAS2/AjXXAkACASOPATePAfoBAgF3kAE3ngFCAgF1nwE3pgFAAgFxqwE3qwG4AQIBbqwBN7ABRQIBabEBN8MBSAIBYcQBN8sBQAIBXcwBN8wB0gECAVugAjeuAkICATLAAjfWAkICASSPAaQBjwH3AQIBeJwBygGcAZMCAgF2pAFppAFvAgF0oQFqoQF2AgFyqwGkAasBtQECAW+uAcoBrgHmAQIBbawBpAGsAakBAgFsrAHIAqwB3QICAWusAZYBrAGbAQIBarEBugKxAZkDAgFotwE9wAFIAgFiyQFpyQFwAgFgxgFqxgF2AgFezAGkAcwBzwECAVysArUBrAKsAgIBNqwCtwKsAr0CAgE1oAJ9oAKDAQIBNKACkAGgApYBAgEzwgI7xgJJAgEpzgI/0gJNAgEluAE/vwFOAgFjxALOAcQC7wECASzCAswCwgL9AgIBKtAC0gHQApwCAgEozgLQAs4CgQMCASa4AecCuAGLAwIBZrgBwwK4AcYCAgFluAGgAbgBpQECAWS9AdIBvQGxAgIBZw==</sads:DebugSymbol.Symbol>
   </Sequence>
-  <sap2010:WorkflowViewState.ViewStateManager>
-    <sap2010:ViewStateManager>
-      <sap2010:ViewStateData Id="UiElementExists_1" sap:VirtualizedContainerService.HintSize="1587,106" />
-      <sap2010:ViewStateData Id="SendHotkey_2" sap:VirtualizedContainerService.HintSize="1326,154" />
-      <sap2010:ViewStateData Id="UiElementExists_2" sap:VirtualizedContainerService.HintSize="1278,106" />
-      <sap2010:ViewStateData Id="GetVisibleText_2" sap:VirtualizedContainerService.HintSize="797,106" />
-      <sap2010:ViewStateData Id="LogMessage_1" sap:VirtualizedContainerService.HintSize="797,91" />
-      <sap2010:ViewStateData Id="LogMessage_2" sap:VirtualizedContainerService.HintSize="314,91" />
-      <sap2010:ViewStateData Id="Click_6" sap:VirtualizedContainerService.HintSize="314,106">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="Assign_3" sap:VirtualizedContainerService.HintSize="314,60" />
-      <sap2010:ViewStateData Id="Sequence_18" sap:VirtualizedContainerService.HintSize="336,461">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="LogMessage_3" sap:VirtualizedContainerService.HintSize="414,91" />
-      <sap2010:ViewStateData Id="TypeInto_4" sap:VirtualizedContainerService.HintSize="414,134">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="ClickText_5" sap:VirtualizedContainerService.HintSize="314,134" />
-      <sap2010:ViewStateData Id="Sequence_19" sap:VirtualizedContainerService.HintSize="336,258">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="WindowScope_7" sap:VirtualizedContainerService.HintSize="414,404">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="Assign_4" sap:VirtualizedContainerService.HintSize="414,60" />
-      <sap2010:ViewStateData Id="LogMessage_4" sap:VirtualizedContainerService.HintSize="414,91" />
-      <sap2010:ViewStateData Id="Sequence_20" sap:VirtualizedContainerService.HintSize="436,1064">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="If_7" sap:VirtualizedContainerService.HintSize="797,1211">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="Sequence_21" sap:VirtualizedContainerService.HintSize="819,1612">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="DoWhile_6" sap:VirtualizedContainerService.HintSize="845,1773" />
-      <sap2010:ViewStateData Id="Sequence_22" sap:VirtualizedContainerService.HintSize="867,1897">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="WindowScope_8" sap:VirtualizedContainerService.HintSize="881,2043">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="UiElementExists_3" sap:VirtualizedContainerService.HintSize="697,106" />
-      <sap2010:ViewStateData Id="TypeInto_1" sap:VirtualizedContainerService.HintSize="450,134" />
-      <sap2010:ViewStateData Id="Click_2" sap:VirtualizedContainerService.HintSize="450,106" />
-      <sap2010:ViewStateData Id="ClickText_2" sap:VirtualizedContainerService.HintSize="450,134" />
-      <sap2010:ViewStateData Id="Click_3" sap:VirtualizedContainerService.HintSize="450,106" />
-      <sap2010:ViewStateData Id="Click_10" sap:VirtualizedContainerService.HintSize="314,106" />
-      <sap2010:ViewStateData Id="Sequence_27" sap:VirtualizedContainerService.HintSize="336,230">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="WindowScope_13" sap:VirtualizedContainerService.HintSize="450,376" />
-      <sap2010:ViewStateData Id="InvokeWorkflowFile_1" sap:VirtualizedContainerService.HintSize="450,87" />
-      <sap2010:ViewStateData Id="TypeInto_5" sap:VirtualizedContainerService.HintSize="314,134" />
-      <sap2010:ViewStateData Id="TypeInto_6" sap:VirtualizedContainerService.HintSize="314,134" />
-      <sap2010:ViewStateData Id="Catch`1_1" sap:VirtualizedContainerService.HintSize="400,21">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="TryCatch_1" sap:VirtualizedContainerService.HintSize="414,183" />
-      <sap2010:ViewStateData Id="Sequence_25" sap:VirtualizedContainerService.HintSize="436,307">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="WindowScope_11" sap:VirtualizedContainerService.HintSize="450,453" />
-      <sap2010:ViewStateData Id="Sequence_8" sap:VirtualizedContainerService.HintSize="472,1760">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="Delay_6" sap:VirtualizedContainerService.HintSize="200,22" />
-      <sap2010:ViewStateData Id="If_3" sap:VirtualizedContainerService.HintSize="697,1907" />
-      <sap2010:ViewStateData Id="Sequence_7" sap:VirtualizedContainerService.HintSize="719,2177">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="DoWhile_3" sap:VirtualizedContainerService.HintSize="881,2338" />
-      <sap2010:ViewStateData Id="Sequence_6" sap:VirtualizedContainerService.HintSize="903,4545">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="WindowScope_3" sap:VirtualizedContainerService.HintSize="917,4691" />
-      <sap2010:ViewStateData Id="SendHotkey_4" sap:VirtualizedContainerService.HintSize="314,154" />
-      <sap2010:ViewStateData Id="Delay_7" sap:VirtualizedContainerService.HintSize="314,22" />
-      <sap2010:ViewStateData Id="Sequence_13" sap:VirtualizedContainerService.HintSize="336,340">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="If_2" sap:VirtualizedContainerService.HintSize="1278,4838" />
-      <sap2010:ViewStateData Id="Sequence_5" sap:VirtualizedContainerService.HintSize="1300,5108">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="DoWhile_2" sap:VirtualizedContainerService.HintSize="1326,5269" />
-      <sap2010:ViewStateData Id="Sequence_4" sap:VirtualizedContainerService.HintSize="1348,5587">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="WindowScope_2" sap:VirtualizedContainerService.HintSize="1362,5733" />
-      <sap2010:ViewStateData Id="Delay_1" sap:VirtualizedContainerService.HintSize="200,22" />
-      <sap2010:ViewStateData Id="If_1" sap:VirtualizedContainerService.HintSize="1587,5881" />
-      <sap2010:ViewStateData Id="Sequence_3" sap:VirtualizedContainerService.HintSize="1609,6151">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="DoWhile_1" sap:VirtualizedContainerService.HintSize="1635,6313" />
-      <sap2010:ViewStateData Id="Sequence_2" sap:VirtualizedContainerService.HintSize="1657,6437">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </sap2010:ViewStateData>
-      <sap2010:ViewStateData Id="FBL1N_Save_SpreadSheet_1" sap:VirtualizedContainerService.HintSize="1697,6517" />
-    </sap2010:ViewStateManager>
-  </sap2010:WorkflowViewState.ViewStateManager>
 </Activity>
